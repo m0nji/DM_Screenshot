@@ -740,5 +740,13 @@
   <enclosure url="https://github.com/m0nji/DM_Screenshot/releases/download/v0.11.0/DM_Screenshot-v0.11.0.dmg" type="application/octet-stream" sparkle:edSignature="6RHOaYTQ502SruPAXhkhD8gCFlqV3yIWoi0F6aQYzRrRTho0KLTjWMf6/L3c82XHUT5qUz3hna6OumMj6g4gCg==" length="2556463" />
 </item>
 
+<item>
+  <title>Version 0.12.0</title>
+  <description><![CDATA[<ul><li>fix: Tall GIF previews fit the available screen space and keep Convert, Copy and Save within reach (macOS, Windows).</li></ul>]]></description>
+  <sparkle:version>0.12.0</sparkle:version>
+  <sparkle:shortVersionString>0.12.0</sparkle:shortVersionString>
+  <enclosure url="https://github.com/m0nji/DM_Screenshot/releases/download/v0.12.0/DM_Screenshot-v0.12.0.dmg" type="application/octet-stream" sparkle:edSignature="BaI/jxVlR7mTsz2BB3onEmnkGpM7WjqclbYO284uj0t8hnG8ZIHZ/Y31QZL/o/j4f9+KDF/gH5hulywVSwDMCw==" length="2559066" />
+</item>
+
 </channel>
 </rss>
