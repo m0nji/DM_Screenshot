@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:loc="clr-namespace:DMShot.Localization"
         Title="{loc:Tr gifPreviewTitle}" Width="520" Height="420"
-        MinWidth="280" MinHeight="200" MaxWidth="900" MaxHeight="700"
+        MinWidth="440" MinHeight="260" MaxWidth="900" MaxHeight="700"
         Background="{DynamicResource DmBackground}"
         TextOptions.TextFormattingMode="Ideal" UseLayoutRounding="True">
 
@@ -21,7 +21,7 @@
           <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+        <WrapPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
           <TextBlock Foreground="{DynamicResource DmTextDim}" FontSize="12" Text="{loc:Tr gifReady}"/>
           <!-- One-way Standard→Small conversion (mac parity); hidden when already small -->
           <Button x:Name="ConvertButton" Content="{loc:Tr gifConvertToSmall}"
@@ -29,7 +29,7 @@
           <TextBlock x:Name="ConvertingLabel" Text="{loc:Tr creatingGif}"
                      Foreground="{DynamicResource DmAccent}" FontSize="12"
                      Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
-        </StackPanel>
+        </WrapPanel>
 
         <Button x:Name="CopyButton" Grid.Column="1" Content="{loc:Tr copy}"
                 MinWidth="80" Height="32"/>

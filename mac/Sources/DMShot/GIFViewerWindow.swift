@@ -1,6 +1,13 @@
 import AppKit
 import UniformTypeIdentifiers
 
+// Let the window size the preview, even when the animated image changes.
+private final class GIFPreviewImageView: NSImageView {
+    override var intrinsicContentSize: NSSize {
+        NSSize(width: NSView.noIntrinsicMetric, height: NSView.noIntrinsicMetric)
+    }
+}
+
 /// Minimal window that plays an animated GIF (used when a video history entry is
 /// clicked — the original .mov is gone by then, so we replay the GIF itself) and
 /// lets the user save it to disk.
@@ -25,7 +32,7 @@ final class GIFViewerWindow: NSObject {
         self.onConvert = onConvert
         guard let image = NSImage(data: gifData) else { return }
 
-        let imageView = NSImageView()
+        let imageView = GIFPreviewImageView()
         imageView.image = image
         imageView.imageScaling = .scaleProportionallyUpOrDown
         imageView.animates = true   // NSImageView auto-animates animated GIFs
@@ -57,6 +64,7 @@ final class GIFViewerWindow: NSObject {
             copyButton.centerYAnchor.constraint(equalTo: saveButton.centerYAnchor),
         ])
 
+        var controlsWidth = 24 + copyButton.fittingSize.width + 8 + saveButton.fittingSize.width
         // One-way Standard→Small conversion — only when it would actually shrink.
         if onConvert != nil, GIFResample.isConvertibleToSmall(gifData) {
             let convert = NSButton(title: tr(.gifConvertToSmall), target: self,
@@ -76,24 +84,37 @@ final class GIFViewerWindow: NSObject {
                 spinner.leadingAnchor.constraint(equalTo: convert.trailingAnchor, constant: 6),
                 spinner.centerYAnchor.constraint(equalTo: convert.centerYAnchor),
             ])
+            controlsWidth += convert.fittingSize.width + 6 + spinner.fittingSize.width + 8
             convertButton = convert
             convertSpinner = spinner
         }
 
-        let size = image.size
-        let w = min(max(size.width, 280), 900)
-        let h = min(max(size.height, 200), 700) + 44
-        let win = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: w, height: h),
-            styleMask: [.titled, .closable, .resizable],
-            backing: .buffered, defer: false)
+        let style: NSWindow.StyleMask = [.titled, .closable, .resizable]
+        let screen = NSScreen.main
+        let visible = screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 900, height: 800)
+        let available = NSWindow.contentRect(forFrameRect: visible, styleMask: style).size
+        let minimumWidth = min(available.width, max(280, ceil(controlsWidth)))
+        let size = Self.contentSize(image: image.size, available: available, minimumWidth: minimumWidth)
+        let win = NSWindow(contentRect: NSRect(origin: .zero, size: size),
+                           styleMask: style, backing: .buffered, defer: false, screen: screen)
         win.title = title
         win.contentView = container
-        win.center()
+        win.contentMinSize = NSSize(width: minimumWidth, height: min(available.height, 144))
+        win.setFrameOrigin(NSPoint(x: visible.midX - win.frame.width / 2,
+                                   y: visible.midY - win.frame.height / 2))
         win.isReleasedWhenClosed = false
         win.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         window = win
+    }
+
+    static func contentSize(image: NSSize, available: NSSize, minimumWidth: CGFloat) -> NSSize {
+        let footer: CGFloat = 44
+        let width = min(900, available.width)
+        let height = max(0, min(700, available.height - footer))
+        let scale = min(1, width / max(1, image.width), height / max(1, image.height))
+        return NSSize(width: max(minimumWidth, floor(image.width * scale)),
+                      height: min(available.height, max(200, floor(image.height * scale)) + footer))
     }
 
     @objc private func convertToSmall() {

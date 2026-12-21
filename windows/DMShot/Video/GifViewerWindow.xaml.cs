@@ -31,6 +31,22 @@ public partial class GifViewerWindow : Window
         InitializeComponent();
         DMShot.Platform.DarkTitleBar.Apply(this);
 
+        // WPF centers on the cursor's monitor. Reserve room for the action bar
+        // even on a small display with a high DPI scale.
+        WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        if (DMShot.Editor.PinWindow.CursorPositionPx() is { } cursor)
+        {
+            var probe = new System.Drawing.Rectangle((int)cursor.X, (int)cursor.Y, 1, 1);
+            var (work, scale) = MonitorMetrics.ForBounds(probe);
+            if (work.Width > 1 && work.Height > 1)
+            {
+                MinWidth = Math.Min(MinWidth, work.Width / scale);
+                MinHeight = Math.Min(MinHeight, work.Height / scale);
+                Width = Math.Min(Width, work.Width / scale);
+                Height = Math.Min(Height, work.Height / scale);
+            }
+        }
+
         _gifBytes    = gifBytes;
         _gifPath     = gifPath;
         _clipboard   = clipboard;

@@ -4,6 +4,10 @@ All notable changes to DM_Screenshot. Newest version first. Always written in En
 
 ## [Unreleased]
 
+## 0.12.0 – 2026-12-21
+
+- fix: Tall GIF previews fit the available screen space and keep Convert, Copy and Save within reach (macOS, Windows).
+
 ## 0.11.0 – 2026-11-20
 
 - change: Arrowheads are a little larger and stay clearly visible on thin arrows; very short arrows keep a visible shaft. Windows now uses the same head proportions as macOS (macOS, Windows).
