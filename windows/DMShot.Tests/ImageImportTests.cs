@@ -36,8 +36,9 @@ public sealed class ImageImportTests : IDisposable
         string path = Path.Combine(_dir, "oriented.jpg");
         using (var image = new Image<Rgba32>(3, 2))
         {
-            image.Metadata.ExifProfile = new ExifProfile();
-            image.Metadata.ExifProfile.SetValue(ExifTag.Orientation, (ushort)6);
+            var profile = new ExifProfile();
+            profile.SetValue(ExifTag.Orientation, (ushort)6);
+            image.Metadata.ExifProfile = profile;
             image.Save(path, new JpegEncoder());
         }
 
