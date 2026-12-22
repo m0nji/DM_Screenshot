@@ -748,5 +748,14 @@
   <enclosure url="https://github.com/m0nji/DM_Screenshot/releases/download/v0.12.0/DM_Screenshot-v0.12.0.dmg" type="application/octet-stream" sparkle:edSignature="BaI/jxVlR7mTsz2BB3onEmnkGpM7WjqclbYO284uj0t8hnG8ZIHZ/Y31QZL/o/j4f9+KDF/gH5hulywVSwDMCw==" length="2559066" />
 </item>
 
+<item>
+  <title>Version 0.13.0</title>
+  <description><![CDATA[<ul><li>new: Rotate text annotations: select a text and drag the round-arrow handle to any angle. It snaps lightly to straight, and Shift turns in 15° steps. Rotated text stays editable, movable and resizable (macOS, Windows).</li>
+<li>fix: Starting a video recording no longer crashes the app when the movie file cannot be written; the recording stops and shows the error instead (macOS).</li></ul>]]></description>
+  <sparkle:version>0.13.0</sparkle:version>
+  <sparkle:shortVersionString>0.13.0</sparkle:shortVersionString>
+  <enclosure url="https://github.com/m0nji/DM_Screenshot/releases/download/v0.13.0/DM_Screenshot-v0.13.0.dmg" type="application/octet-stream" sparkle:edSignature="OWr07Em5y0lYfbVCBD2Kr6uxEb9oOsNWHZA6rWrw/8aVTiI2r8q7aha8IOJEJwshc+VakjMrmT8ukHgl5JD2AQ==" length="2569181" />
+</item>
+
 </channel>
 </rss>
